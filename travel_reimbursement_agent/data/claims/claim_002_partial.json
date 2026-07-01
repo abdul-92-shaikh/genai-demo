@@ -1,0 +1,71 @@
+{
+  "claim_id": "CLM-002",
+  "employee_id": "E002",
+  "employee_name": "Bob Martinez",
+  "employee_level": "junior",
+  "trip_start": "2026-06-20",
+  "trip_end": "2026-06-21",
+  "destination": "London, UK",
+  "destination_tier": "tier1",
+  "total_claimed": 2290.00,
+  "purpose": "Partnership negotiation meetings with EU clients",
+  "notes": "Hotel booked through personal Amex due to portal outage — approved by manager",
+  "items": [
+    {
+      "category": "flight",
+      "description": "Round-trip economy JFK-LHR (within policy limit)",
+      "amount": 1180.00,
+      "date": "2026-06-20",
+      "vendor": "Delta Airlines",
+      "days": 1
+    },
+    {
+      "category": "hotel",
+      "description": "Hilton London Metropole, night 1 at $380 — exceeds $300 Tier 1 limit",
+      "amount": 380.00,
+      "date": "2026-06-20",
+      "vendor": "Hilton London Metropole",
+      "days": 1
+    },
+    {
+      "category": "hotel",
+      "description": "Hilton London Metropole, night 2 at $380 — exceeds $300 Tier 1 limit",
+      "amount": 380.00,
+      "date": "2026-06-21",
+      "vendor": "Hilton London Metropole",
+      "days": 1
+    },
+    {
+      "category": "meals",
+      "description": "Day 1 meals at $135 — exceeds $100 Tier 1 limit",
+      "amount": 135.00,
+      "date": "2026-06-20",
+      "vendor": "Various London restaurants",
+      "days": 1
+    },
+    {
+      "category": "meals",
+      "description": "Day 2 meals at $120 — exceeds $100 Tier 1 limit",
+      "amount": 120.00,
+      "date": "2026-06-21",
+      "vendor": "Various London restaurants",
+      "days": 1
+    },
+    {
+      "category": "transport",
+      "description": "Heathrow Express + city Uber (within $80 daily limit)",
+      "amount": 95.00,
+      "date": "2026-06-20",
+      "vendor": "Heathrow Express + Uber",
+      "days": 2
+    }
+  ],
+  "receipts": [
+    {"receipt_id": "RCP-002-FLT", "category": "flight", "date": "2026-06-20", "amount": 1180.00, "vendor": "Delta Airlines", "attachment_status": "attached"},
+    {"receipt_id": "RCP-002-HTL-1", "category": "hotel", "date": "2026-06-20", "amount": 380.00, "vendor": "Hilton London Metropole", "attachment_status": "attached"},
+    {"receipt_id": "RCP-002-HTL-2", "category": "hotel", "date": "2026-06-21", "amount": 380.00, "vendor": "Hilton London Metropole", "attachment_status": "attached"},
+    {"receipt_id": "RCP-002-MEAL-1", "category": "meals", "date": "2026-06-20", "amount": 135.00, "vendor": "Various London restaurants", "attachment_status": "attached"},
+    {"receipt_id": "RCP-002-MEAL-2", "category": "meals", "date": "2026-06-21", "amount": 120.00, "vendor": "Various London restaurants", "attachment_status": "attached"},
+    {"receipt_id": "RCP-002-TRN", "category": "transport", "date": "2026-06-20", "amount": 95.00, "vendor": "Heathrow Express + Uber", "attachment_status": "attached"}
+  ]
+}

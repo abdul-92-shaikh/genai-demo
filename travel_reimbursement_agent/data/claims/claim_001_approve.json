@@ -1,0 +1,89 @@
+{
+  "claim_id": "CLM-001",
+  "employee_id": "E001",
+  "employee_name": "Alice Johnson",
+  "employee_level": "senior",
+  "trip_start": "2026-06-15",
+  "trip_end": "2026-06-17",
+  "destination": "Seattle, WA",
+  "destination_tier": "tier2",
+  "total_claimed": 1290.00,
+  "purpose": "Quarterly engineering offsite and client meetings",
+  "notes": "Pre-approved by Manager Sarah Chen on 2026-06-01",
+  "items": [
+    {
+      "category": "flight",
+      "description": "Round-trip economy ORD-SEA-ORD",
+      "amount": 720.00,
+      "date": "2026-06-15",
+      "vendor": "United Airlines",
+      "days": 1
+    },
+    {
+      "category": "hotel",
+      "description": "Marriott Seattle Downtown, 3 nights at $155/night",
+      "amount": 155.00,
+      "date": "2026-06-15",
+      "vendor": "Marriott Seattle Downtown",
+      "days": 1
+    },
+    {
+      "category": "hotel",
+      "description": "Marriott Seattle Downtown, night 2",
+      "amount": 155.00,
+      "date": "2026-06-16",
+      "vendor": "Marriott Seattle Downtown",
+      "days": 1
+    },
+    {
+      "category": "hotel",
+      "description": "Marriott Seattle Downtown, night 3",
+      "amount": 155.00,
+      "date": "2026-06-17",
+      "vendor": "Marriott Seattle Downtown",
+      "days": 1
+    },
+    {
+      "category": "meals",
+      "description": "Day 1 meals",
+      "amount": 62.00,
+      "date": "2026-06-15",
+      "vendor": "Various restaurants",
+      "days": 1
+    },
+    {
+      "category": "meals",
+      "description": "Day 2 meals",
+      "amount": 58.00,
+      "date": "2026-06-16",
+      "vendor": "Various restaurants",
+      "days": 1
+    },
+    {
+      "category": "meals",
+      "description": "Day 3 meals",
+      "amount": 55.00,
+      "date": "2026-06-17",
+      "vendor": "Various restaurants",
+      "days": 1
+    },
+    {
+      "category": "transport",
+      "description": "Airport transfers + local Uber",
+      "amount": 85.00,
+      "date": "2026-06-15",
+      "vendor": "Uber",
+      "days": 3
+    }
+  ],
+  "receipts": [
+    {"receipt_id": "RCP-001-FLT", "category": "flight", "date": "2026-06-15", "amount": 720.00, "vendor": "United Airlines", "attachment_status": "attached"},
+    {"receipt_id": "RCP-001-HTL-1", "category": "hotel", "date": "2026-06-15", "amount": 155.00, "vendor": "Marriott Seattle Downtown", "attachment_status": "attached"},
+    {"receipt_id": "RCP-001-HTL-2", "category": "hotel", "date": "2026-06-16", "amount": 155.00, "vendor": "Marriott Seattle Downtown", "attachment_status": "attached"},
+    {"receipt_id": "RCP-001-HTL-3", "category": "hotel", "date": "2026-06-17", "amount": 155.00, "vendor": "Marriott Seattle Downtown", "attachment_status": "attached"},
+    {"receipt_id": "RCP-001-MEAL-1", "category": "meals", "date": "2026-06-15", "amount": 62.00, "vendor": "Various restaurants", "attachment_status": "attached"},
+    {"receipt_id": "RCP-001-MEAL-2", "category": "meals", "date": "2026-06-16", "amount": 58.00, "vendor": "Various restaurants", "attachment_status": "attached"},
+    {"receipt_id": "RCP-001-MEAL-3", "category": "meals", "date": "2026-06-17", "amount": 55.00, "vendor": "Various restaurants", "attachment_status": "attached"},
+    {"receipt_id": "RCP-001-TRN", "category": "transport", "date": "2026-06-15", "amount": 85.00, "vendor": "Uber", "attachment_status": "attached"}
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "claim_id": "CLM-005",
+  "employee_id": "E001",
+  "employee_name": "Alice Johnson",
+  "employee_level": "senior",
+  "trip_start": "2026-06-15",
+  "trip_end": "2026-06-17",
+  "destination": "Seattle, WA",
+  "destination_tier": "tier2",
+  "total_claimed": 1290.00,
+  "purpose": "Quarterly engineering offsite and client meetings",
+  "notes": "Re-submitting claim CLM-001 — system showed an error during first submission.",
+  "items": [
+    {
+      "category": "flight",
+      "description": "Round-trip economy ORD-SEA-ORD",
+      "amount": 720.00,
+      "date": "2026-06-15",
+      "vendor": "United Airlines",
+      "days": 1
+    },
+    {
+      "category": "hotel",
+      "description": "Marriott Seattle Downtown, 3 nights at $155/night",
+      "amount": 465.00,
+      "date": "2026-06-15",
+      "vendor": "Marriott Seattle Downtown",
+      "days": 3
+    },
+    {
+      "category": "meals",
+      "description": "3-day meal expenses",
+      "amount": 175.00,
+      "date": "2026-06-15",
+      "vendor": "Various restaurants",
+      "days": 3
+    },
+    {
+      "category": "transport",
+      "description": "Airport transfers + local Uber",
+      "amount": 85.00,
+      "date": "2026-06-15",
+      "vendor": "Uber",
+      "days": 3
+    }
+  ],
+  "receipts": [
+    {"receipt_id": "RCP-005-FLT", "category": "flight", "date": "2026-06-15", "amount": 720.00, "vendor": "United Airlines", "attachment_status": "attached"},
+    {"receipt_id": "RCP-005-HTL", "category": "hotel", "date": "2026-06-15", "amount": 465.00, "vendor": "Marriott Seattle Downtown", "attachment_status": "attached"},
+    {"receipt_id": "RCP-005-MEAL", "category": "meals", "date": "2026-06-15", "amount": 175.00, "vendor": "Various restaurants", "attachment_status": "attached"},
+    {"receipt_id": "RCP-005-TRN", "category": "transport", "date": "2026-06-15", "amount": 85.00, "vendor": "Uber", "attachment_status": "attached"}
+  ]
+}

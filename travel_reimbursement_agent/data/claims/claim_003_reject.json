@@ -1,0 +1,40 @@
+{
+  "claim_id": "CLM-003",
+  "employee_id": "E003",
+  "employee_name": "Carol Williams",
+  "employee_level": "junior",
+  "trip_start": "2026-06-28",
+  "trip_end": "2026-06-30",
+  "destination": "Las Vegas, NV",
+  "destination_tier": "tier3",
+  "total_claimed": 890.00,
+  "purpose": "personal vacation",
+  "notes": "Attending a friend's wedding. Hoping to get partial reimbursement for the hotel.",
+  "items": [
+    {
+      "category": "flight",
+      "description": "Round-trip economy ORD-LAS",
+      "amount": 420.00,
+      "date": "2026-06-28",
+      "vendor": "Southwest Airlines",
+      "days": 1
+    },
+    {
+      "category": "hotel",
+      "description": "The Venetian Las Vegas, 2 nights",
+      "amount": 380.00,
+      "date": "2026-06-28",
+      "vendor": "The Venetian",
+      "days": 2
+    },
+    {
+      "category": "meals",
+      "description": "Weekend dining",
+      "amount": 90.00,
+      "date": "2026-06-28",
+      "vendor": "Various",
+      "days": 2
+    }
+  ],
+  "receipts": []
+}

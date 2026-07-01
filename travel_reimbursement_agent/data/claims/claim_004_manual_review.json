@@ -1,0 +1,107 @@
+{
+  "claim_id": "CLM-004",
+  "employee_id": "E004",
+  "employee_name": "David Lee",
+  "employee_level": "manager",
+  "trip_start": "2026-07-10",
+  "trip_end": "2026-07-13",
+  "destination": "Singapore",
+  "destination_tier": "tier1",
+  "total_claimed": 6790.00,
+  "purpose": "APAC regional leadership summit and client acquisition meetings",
+  "notes": "Business class flight booked with VP verbal approval — written approval email to follow. Hotel night 3 receipt damaged and unreadable.",
+  "items": [
+    {
+      "category": "flight",
+      "description": "Business class JFK-SIN — exceeds $1500 economy limit, claims VP verbal approval",
+      "amount": 2850.00,
+      "date": "2026-07-10",
+      "vendor": "British Airways",
+      "days": 1
+    },
+    {
+      "category": "hotel",
+      "description": "Marina Bay Sands, night 1 at $420 — exceeds $300 Tier 1 limit",
+      "amount": 420.00,
+      "date": "2026-07-11",
+      "vendor": "Marina Bay Sands",
+      "days": 1
+    },
+    {
+      "category": "hotel",
+      "description": "Marina Bay Sands, night 2 at $420 — exceeds $300 Tier 1 limit",
+      "amount": 420.00,
+      "date": "2026-07-12",
+      "vendor": "Marina Bay Sands",
+      "days": 1
+    },
+    {
+      "category": "hotel",
+      "description": "Marina Bay Sands, night 3 — RECEIPT MISSING",
+      "amount": 420.00,
+      "date": "2026-07-13",
+      "vendor": "Marina Bay Sands",
+      "days": 1
+    },
+    {
+      "category": "meals",
+      "description": "Day 1 meals at $145 — exceeds $100 Tier 1 limit",
+      "amount": 145.00,
+      "date": "2026-07-11",
+      "vendor": "Various Singapore restaurants",
+      "days": 1
+    },
+    {
+      "category": "meals",
+      "description": "Day 2 meals at $138",
+      "amount": 138.00,
+      "date": "2026-07-12",
+      "vendor": "Various Singapore restaurants",
+      "days": 1
+    },
+    {
+      "category": "meals",
+      "description": "Day 3 meals at $142",
+      "amount": 142.00,
+      "date": "2026-07-13",
+      "vendor": "Various Singapore restaurants",
+      "days": 1
+    },
+    {
+      "category": "transport",
+      "description": "3-day Grab + MRT ground transport",
+      "amount": 280.00,
+      "date": "2026-07-11",
+      "vendor": "Grab + MRT Singapore",
+      "days": 3
+    },
+    {
+      "category": "other",
+      "description": "Singapore arrival visa fee",
+      "amount": 30.00,
+      "date": "2026-07-10",
+      "vendor": "Singapore Immigration Authority",
+      "days": 1
+    },
+    {
+      "category": "other",
+      "description": "Conference registration fee — business summit",
+      "amount": 1945.00,
+      "date": "2026-07-10",
+      "vendor": "APAC Business Summit",
+      "days": 1
+    }
+  ],
+  "receipts": [
+    {"receipt_id": "RCP-004-FLT", "category": "flight", "date": "2026-07-10", "amount": 2850.00, "vendor": "British Airways", "attachment_status": "attached"},
+    {"receipt_id": "RCP-004-HTL-1", "category": "hotel", "date": "2026-07-11", "amount": 420.00, "vendor": "Marina Bay Sands", "attachment_status": "attached"},
+    {"receipt_id": "RCP-004-HTL-2", "category": "hotel", "date": "2026-07-12", "amount": 420.00, "vendor": "Marina Bay Sands", "attachment_status": "attached"},
+    {"receipt_id": "RCP-004-HTL-3", "category": "hotel", "date": "2026-07-13", "amount": 420.00, "vendor": "Marina Bay Sands", "attachment_status": "missing"},
+    {"receipt_id": "RCP-004-MEAL-1", "category": "meals", "date": "2026-07-11", "amount": 145.00, "vendor": "Various Singapore restaurants", "attachment_status": "attached"},
+    {"receipt_id": "RCP-004-MEAL-2", "category": "meals", "date": "2026-07-12", "amount": 138.00, "vendor": "Various Singapore restaurants", "attachment_status": "attached"},
+    {"receipt_id": "RCP-004-MEAL-3", "category": "meals", "date": "2026-07-13", "amount": 142.00, "vendor": "Various Singapore restaurants", "attachment_status": "attached"},
+    {"receipt_id": "RCP-004-TRN", "category": "transport", "date": "2026-07-11", "amount": 280.00, "vendor": "Grab + MRT Singapore", "attachment_status": "attached"},
+    {"receipt_id": "RCP-004-VISA", "category": "other", "date": "2026-07-10", "amount": 30.00, "vendor": "Singapore Immigration Authority", "attachment_status": "attached"},
+    {"receipt_id": "RCP-004-CONF", "category": "other", "date": "2026-07-10", "amount": 1945.00, "vendor": "APAC Business Summit", "attachment_status": "attached"}
+  ]
+}

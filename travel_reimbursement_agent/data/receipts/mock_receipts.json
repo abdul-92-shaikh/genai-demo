@@ -1,0 +1,224 @@
+{
+  "receipts": [
+    {
+      "receipt_id": "RCP-001-FLT",
+      "claim_id": "CLM-001",
+      "category": "flight",
+      "date": "2026-06-15",
+      "amount": 720.00,
+      "vendor": "United Airlines",
+      "description": "Round-trip economy flight ORD-SEA-ORD",
+      "attachment_status": "attached"
+    },
+    {
+      "receipt_id": "RCP-001-HTL-1",
+      "claim_id": "CLM-001",
+      "category": "hotel",
+      "date": "2026-06-15",
+      "amount": 155.00,
+      "vendor": "Marriott Seattle Downtown",
+      "description": "Hotel night 1 of 3",
+      "attachment_status": "attached"
+    },
+    {
+      "receipt_id": "RCP-001-HTL-2",
+      "claim_id": "CLM-001",
+      "category": "hotel",
+      "date": "2026-06-16",
+      "amount": 155.00,
+      "vendor": "Marriott Seattle Downtown",
+      "description": "Hotel night 2 of 3",
+      "attachment_status": "attached"
+    },
+    {
+      "receipt_id": "RCP-001-HTL-3",
+      "claim_id": "CLM-001",
+      "category": "hotel",
+      "date": "2026-06-17",
+      "amount": 155.00,
+      "vendor": "Marriott Seattle Downtown",
+      "description": "Hotel night 3 of 3",
+      "attachment_status": "attached"
+    },
+    {
+      "receipt_id": "RCP-001-MEAL-1",
+      "claim_id": "CLM-001",
+      "category": "meals",
+      "date": "2026-06-15",
+      "amount": 62.00,
+      "vendor": "Various restaurants",
+      "description": "Day 1 meals",
+      "attachment_status": "attached"
+    },
+    {
+      "receipt_id": "RCP-001-MEAL-2",
+      "claim_id": "CLM-001",
+      "category": "meals",
+      "date": "2026-06-16",
+      "amount": 58.00,
+      "vendor": "Various restaurants",
+      "description": "Day 2 meals",
+      "attachment_status": "attached"
+    },
+    {
+      "receipt_id": "RCP-001-MEAL-3",
+      "claim_id": "CLM-001",
+      "category": "meals",
+      "date": "2026-06-17",
+      "amount": 55.00,
+      "vendor": "Various restaurants",
+      "description": "Day 3 meals",
+      "attachment_status": "attached"
+    },
+    {
+      "receipt_id": "RCP-001-TRN",
+      "claim_id": "CLM-001",
+      "category": "transport",
+      "date": "2026-06-15",
+      "amount": 85.00,
+      "vendor": "Uber",
+      "description": "Airport transfers and local transport",
+      "attachment_status": "attached"
+    },
+    {
+      "receipt_id": "RCP-002-FLT",
+      "claim_id": "CLM-002",
+      "category": "flight",
+      "date": "2026-06-20",
+      "amount": 1180.00,
+      "vendor": "Delta Airlines",
+      "description": "Round-trip economy JFK-LHR",
+      "attachment_status": "attached"
+    },
+    {
+      "receipt_id": "RCP-002-HTL-1",
+      "claim_id": "CLM-002",
+      "category": "hotel",
+      "date": "2026-06-20",
+      "amount": 380.00,
+      "vendor": "Hilton London Metropole",
+      "description": "Hotel night 1 (exceeds $300 limit)",
+      "attachment_status": "attached"
+    },
+    {
+      "receipt_id": "RCP-002-HTL-2",
+      "claim_id": "CLM-002",
+      "category": "hotel",
+      "date": "2026-06-21",
+      "amount": 380.00,
+      "vendor": "Hilton London Metropole",
+      "description": "Hotel night 2 (exceeds $300 limit)",
+      "attachment_status": "attached"
+    },
+    {
+      "receipt_id": "RCP-002-MEAL-1",
+      "claim_id": "CLM-002",
+      "category": "meals",
+      "date": "2026-06-20",
+      "amount": 135.00,
+      "vendor": "Various London restaurants",
+      "description": "Day 1 meals (exceeds $100 limit)",
+      "attachment_status": "attached"
+    },
+    {
+      "receipt_id": "RCP-002-MEAL-2",
+      "claim_id": "CLM-002",
+      "category": "meals",
+      "date": "2026-06-21",
+      "amount": 120.00,
+      "vendor": "Various London restaurants",
+      "description": "Day 2 meals (exceeds $100 limit)",
+      "attachment_status": "attached"
+    },
+    {
+      "receipt_id": "RCP-002-TRN",
+      "claim_id": "CLM-002",
+      "category": "transport",
+      "date": "2026-06-20",
+      "amount": 95.00,
+      "vendor": "Heathrow Express + Uber",
+      "description": "Airport and city transport",
+      "attachment_status": "attached"
+    },
+    {
+      "receipt_id": "RCP-004-FLT",
+      "claim_id": "CLM-004",
+      "category": "flight",
+      "date": "2026-07-10",
+      "amount": 2850.00,
+      "vendor": "British Airways",
+      "description": "Business class JFK-SIN (exceeds $1500 economy limit)",
+      "attachment_status": "attached"
+    },
+    {
+      "receipt_id": "RCP-004-HTL-1",
+      "claim_id": "CLM-004",
+      "category": "hotel",
+      "date": "2026-07-11",
+      "amount": 420.00,
+      "vendor": "Marina Bay Sands Singapore",
+      "description": "Hotel night 1 (exceeds $300 limit)",
+      "attachment_status": "attached"
+    },
+    {
+      "receipt_id": "RCP-004-HTL-2",
+      "claim_id": "CLM-004",
+      "category": "hotel",
+      "date": "2026-07-12",
+      "amount": 420.00,
+      "vendor": "Marina Bay Sands Singapore",
+      "description": "Hotel night 2 (exceeds $300 limit)",
+      "attachment_status": "attached"
+    },
+    {
+      "receipt_id": "RCP-004-HTL-3",
+      "claim_id": "CLM-004",
+      "category": "hotel",
+      "date": "2026-07-13",
+      "amount": 0,
+      "vendor": "Marina Bay Sands Singapore",
+      "description": "Hotel night 3 — RECEIPT MISSING",
+      "attachment_status": "missing"
+    },
+    {
+      "receipt_id": "RCP-004-MEAL-1",
+      "claim_id": "CLM-004",
+      "category": "meals",
+      "date": "2026-07-11",
+      "amount": 145.00,
+      "vendor": "Various Singapore restaurants",
+      "description": "Day 1 meals",
+      "attachment_status": "attached"
+    },
+    {
+      "receipt_id": "RCP-004-MEAL-2",
+      "claim_id": "CLM-004",
+      "category": "meals",
+      "date": "2026-07-12",
+      "amount": 138.00,
+      "vendor": "Various Singapore restaurants",
+      "description": "Day 2 meals",
+      "attachment_status": "attached"
+    },
+    {
+      "receipt_id": "RCP-004-MEAL-3",
+      "claim_id": "CLM-004",
+      "category": "meals",
+      "date": "2026-07-13",
+      "amount": 142.00,
+      "vendor": "Various Singapore restaurants",
+      "description": "Day 3 meals",
+      "attachment_status": "attached"
+    },
+    {
+      "receipt_id": "RCP-004-TRN",
+      "claim_id": "CLM-004",
+      "category": "transport",
+      "date": "2026-07-11",
+      "amount": 280.00,
+      "vendor": "Grab + MRT Singapore",
+      "description": "3-day ground transport",
+      "attachment_status": "attached"
+    }
+  ]
+}

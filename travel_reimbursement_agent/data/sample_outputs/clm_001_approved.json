@@ -1,0 +1,137 @@
+{
+  "claim_id": "CLM-001",
+  "decision": "APPROVE",
+  "approved_amount": 1290.00,
+  "rejected_amount": 0.00,
+  "deductions": [],
+  "missing_documents": [],
+  "policy_references": [
+    "§4.1 Hotel Nightly Rate Limits — Tier 2 cap $180/night (claimed $155 — within limit)",
+    "§5.1 Daily Meal Allowances — Tier 2 cap $75/day (max claimed $62 — within limit)",
+    "§3.1 Air Travel — Economy class within $800 per-trip limit",
+    "§6.1 Ground Transport — Tier 2 cap $50/day ($85 over 3 days = $28.33/day — within limit)"
+  ],
+  "confidence": 0.95,
+  "explanation": "All expense items fall within Tier 2 (Seattle) per-diem limits. Flight at $720 is within the $800 economy cap. Hotel at $155/night is under the $180 Tier 2 nightly limit. Meals range $55–$62/day, all under the $75 daily cap. Transport of $85 covers 3 days ($28.33/day), under the $50 daily limit. All 8 receipts are attached and complete. No duplicate claim detected for employee E001 on these dates. Total $1,290 is within senior employee self-approval limit.",
+  "requires_senior_approval": false,
+  "audit_trail": [
+    {
+      "tool": "duplicate_detector",
+      "input": {
+        "employee_id": "E001",
+        "trip_start": "2026-06-15",
+        "trip_end": "2026-06-17"
+      },
+      "output": {
+        "is_duplicate": false,
+        "employee_id": "E001",
+        "trip_start": "2026-06-15",
+        "trip_end": "2026-06-17",
+        "conflicting_claims": []
+      },
+      "timestamp": "2026-07-01T10:00:01Z"
+    },
+    {
+      "tool": "receipt_completeness_check",
+      "input": {
+        "receipts": [
+          { "receipt_id": "RCP-001-FLT",    "category": "flight",    "date": "2026-06-15", "amount": 720.00, "vendor": "United Airlines",           "attachment_status": "attached" },
+          { "receipt_id": "RCP-001-HTL-1",  "category": "hotel",     "date": "2026-06-15", "amount": 155.00, "vendor": "Marriott Seattle Downtown", "attachment_status": "attached" },
+          { "receipt_id": "RCP-001-HTL-2",  "category": "hotel",     "date": "2026-06-16", "amount": 155.00, "vendor": "Marriott Seattle Downtown", "attachment_status": "attached" },
+          { "receipt_id": "RCP-001-HTL-3",  "category": "hotel",     "date": "2026-06-17", "amount": 155.00, "vendor": "Marriott Seattle Downtown", "attachment_status": "attached" },
+          { "receipt_id": "RCP-001-MEAL-1", "category": "meals",     "date": "2026-06-15", "amount": 62.00,  "vendor": "Various restaurants",        "attachment_status": "attached" },
+          { "receipt_id": "RCP-001-MEAL-2", "category": "meals",     "date": "2026-06-16", "amount": 58.00,  "vendor": "Various restaurants",        "attachment_status": "attached" },
+          { "receipt_id": "RCP-001-MEAL-3", "category": "meals",     "date": "2026-06-17", "amount": 55.00,  "vendor": "Various restaurants",        "attachment_status": "attached" },
+          { "receipt_id": "RCP-001-TRN",    "category": "transport", "date": "2026-06-15", "amount": 85.00,  "vendor": "Uber",                      "attachment_status": "attached" }
+        ]
+      },
+      "output": {
+        "all_complete": true,
+        "receipt_count": 8,
+        "incomplete_receipts": [],
+        "results": [
+          { "receipt_id": "RCP-001-FLT",    "category": "flight",    "complete": true, "missing_fields": [], "attachment_status": "attached" },
+          { "receipt_id": "RCP-001-HTL-1",  "category": "hotel",     "complete": true, "missing_fields": [], "attachment_status": "attached" },
+          { "receipt_id": "RCP-001-HTL-2",  "category": "hotel",     "complete": true, "missing_fields": [], "attachment_status": "attached" },
+          { "receipt_id": "RCP-001-HTL-3",  "category": "hotel",     "complete": true, "missing_fields": [], "attachment_status": "attached" },
+          { "receipt_id": "RCP-001-MEAL-1", "category": "meals",     "complete": true, "missing_fields": [], "attachment_status": "attached" },
+          { "receipt_id": "RCP-001-MEAL-2", "category": "meals",     "complete": true, "missing_fields": [], "attachment_status": "attached" },
+          { "receipt_id": "RCP-001-MEAL-3", "category": "meals",     "complete": true, "missing_fields": [], "attachment_status": "attached" },
+          { "receipt_id": "RCP-001-TRN",    "category": "transport", "complete": true, "missing_fields": [], "attachment_status": "attached" }
+        ]
+      },
+      "timestamp": "2026-07-01T10:00:02Z"
+    },
+    {
+      "tool": "per_diem_limit_checker",
+      "input": {
+        "destination_tier": "tier2",
+        "items": [
+          { "category": "flight",    "amount": 720.00, "date": "2026-06-15", "days": 1, "description": "Round-trip economy ORD-SEA-ORD" },
+          { "category": "hotel",     "amount": 155.00, "date": "2026-06-15", "days": 1, "description": "Marriott Seattle Downtown, night 1" },
+          { "category": "hotel",     "amount": 155.00, "date": "2026-06-16", "days": 1, "description": "Marriott Seattle Downtown, night 2" },
+          { "category": "hotel",     "amount": 155.00, "date": "2026-06-17", "days": 1, "description": "Marriott Seattle Downtown, night 3" },
+          { "category": "meals",     "amount": 62.00,  "date": "2026-06-15", "days": 1, "description": "Day 1 meals" },
+          { "category": "meals",     "amount": 58.00,  "date": "2026-06-16", "days": 1, "description": "Day 2 meals" },
+          { "category": "meals",     "amount": 55.00,  "date": "2026-06-17", "days": 1, "description": "Day 3 meals" },
+          { "category": "transport", "amount": 85.00,  "date": "2026-06-15", "days": 3, "description": "Airport transfers + local Uber (3-day bundle)" }
+        ]
+      },
+      "output": {
+        "destination_tier": "tier2",
+        "limits_applied": { "flight": 800, "hotel": 180, "meals": 75, "transport": 50, "other": 30 },
+        "total_claimed": 1290.00,
+        "total_approved": 1290.00,
+        "total_deducted": 0.00,
+        "any_exceeded": false,
+        "items": [
+          { "category": "flight",    "date": "2026-06-15", "claimed_amount": 720.00, "days": 1, "daily_limit": 800, "limit_total": 800,  "approved_amount": 720.00, "exceeded": false, "excess_amount": 0.00 },
+          { "category": "hotel",     "date": "2026-06-15", "claimed_amount": 155.00, "days": 1, "daily_limit": 180, "limit_total": 180,  "approved_amount": 155.00, "exceeded": false, "excess_amount": 0.00 },
+          { "category": "hotel",     "date": "2026-06-16", "claimed_amount": 155.00, "days": 1, "daily_limit": 180, "limit_total": 180,  "approved_amount": 155.00, "exceeded": false, "excess_amount": 0.00 },
+          { "category": "hotel",     "date": "2026-06-17", "claimed_amount": 155.00, "days": 1, "daily_limit": 180, "limit_total": 180,  "approved_amount": 155.00, "exceeded": false, "excess_amount": 0.00 },
+          { "category": "meals",     "date": "2026-06-15", "claimed_amount": 62.00,  "days": 1, "daily_limit": 75,  "limit_total": 75,   "approved_amount": 62.00,  "exceeded": false, "excess_amount": 0.00 },
+          { "category": "meals",     "date": "2026-06-16", "claimed_amount": 58.00,  "days": 1, "daily_limit": 75,  "limit_total": 75,   "approved_amount": 58.00,  "exceeded": false, "excess_amount": 0.00 },
+          { "category": "meals",     "date": "2026-06-17", "claimed_amount": 55.00,  "days": 1, "daily_limit": 75,  "limit_total": 75,   "approved_amount": 55.00,  "exceeded": false, "excess_amount": 0.00 },
+          { "category": "transport", "date": "2026-06-15", "claimed_amount": 85.00,  "days": 3, "daily_limit": 50,  "limit_total": 150,  "approved_amount": 85.00,  "exceeded": false, "excess_amount": 0.00 }
+        ]
+      },
+      "timestamp": "2026-07-01T10:00:03Z"
+    },
+    {
+      "tool": "policy_lookup",
+      "input": { "category": "flight", "query": "economy class per-trip limit tier2" },
+      "output": {
+        "category": "flight",
+        "query": "economy class per-trip limit tier2",
+        "found": true,
+        "matching_sections": [
+          {
+            "section": "Air Travel",
+            "content": "Economy class is required for all domestic flights and international flights under 6 hours. The per-trip flight limit is $800 for Tier 2 destinations. Business class requires VP written approval and is only permitted for flights exceeding 8 hours."
+          }
+        ]
+      },
+      "timestamp": "2026-07-01T10:00:04Z"
+    },
+    {
+      "tool": "approval_threshold_check",
+      "input": { "total_amount": 1290.00, "employee_level": "senior" },
+      "output": {
+        "total_amount": 1290.00,
+        "employee_level": "senior",
+        "self_approve_limit": 2000,
+        "can_self_approve": true,
+        "requires_approval": false,
+        "required_approver": "self",
+        "thresholds": {
+          "self_approve_limit": 2000,
+          "manager_required_above": 2000,
+          "director_required_above": 5000,
+          "vp_required_above": 10000
+        }
+      },
+      "timestamp": "2026-07-01T10:00:05Z"
+    }
+  ],
+  "processed_at": "2026-07-01T10:00:06Z"
+}

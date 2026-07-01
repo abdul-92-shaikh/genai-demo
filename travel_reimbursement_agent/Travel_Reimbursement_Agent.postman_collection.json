@@ -1,0 +1,436 @@
+{
+  "info": {
+    "name": "Travel Reimbursement Approval Agent",
+    "description": "Complete API test collection for the Travel Reimbursement Approval Agent.\n\nCovers all endpoints:\n- GET  /health\n- POST /claims/evaluate  (5 scenarios + 4 validation error cases)\n- GET  /claims           (list all)\n- GET  /claims/{id}      (fetch by ID)\n- GET  /policy\n\nSet the `base_url` variable to match your environment (default: http://localhost:8001).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8001",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": ["{{base_url}}"],
+              "path": ["health"]
+            },
+            "description": "Confirms the API is running. Expects {\"status\": \"ok\"}."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Evaluate Claim — Happy Path Scenarios",
+      "item": [
+        {
+          "name": "CLM-001 — APPROVE (all within limits)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"claim_id\": \"CLM-001\",\n  \"employee_id\": \"E001\",\n  \"employee_name\": \"Alice Johnson\",\n  \"employee_level\": \"senior\",\n  \"trip_start\": \"2026-06-15\",\n  \"trip_end\": \"2026-06-17\",\n  \"destination\": \"Seattle, WA\",\n  \"destination_tier\": \"tier2\",\n  \"total_claimed\": 1290.00,\n  \"purpose\": \"Quarterly engineering offsite and client meetings\",\n  \"notes\": \"Pre-approved by Manager Sarah Chen on 2026-06-01\",\n  \"items\": [\n    { \"category\": \"flight\",    \"description\": \"Round-trip economy ORD-SEA-ORD\",              \"amount\": 720.00, \"date\": \"2026-06-15\", \"vendor\": \"United Airlines\",            \"days\": 1 },\n    { \"category\": \"hotel\",    \"description\": \"Marriott Seattle Downtown, night 1 $155\",     \"amount\": 155.00, \"date\": \"2026-06-15\", \"vendor\": \"Marriott Seattle Downtown\",  \"days\": 1 },\n    { \"category\": \"hotel\",    \"description\": \"Marriott Seattle Downtown, night 2 $155\",     \"amount\": 155.00, \"date\": \"2026-06-16\", \"vendor\": \"Marriott Seattle Downtown\",  \"days\": 1 },\n    { \"category\": \"hotel\",    \"description\": \"Marriott Seattle Downtown, night 3 $155\",     \"amount\": 155.00, \"date\": \"2026-06-17\", \"vendor\": \"Marriott Seattle Downtown\",  \"days\": 1 },\n    { \"category\": \"meals\",    \"description\": \"Day 1 meals\",                                 \"amount\": 62.00,  \"date\": \"2026-06-15\", \"vendor\": \"Various restaurants\",         \"days\": 1 },\n    { \"category\": \"meals\",    \"description\": \"Day 2 meals\",                                 \"amount\": 58.00,  \"date\": \"2026-06-16\", \"vendor\": \"Various restaurants\",         \"days\": 1 },\n    { \"category\": \"meals\",    \"description\": \"Day 3 meals\",                                 \"amount\": 55.00,  \"date\": \"2026-06-17\", \"vendor\": \"Various restaurants\",         \"days\": 1 },\n    { \"category\": \"transport\",\"description\": \"Airport transfers + local Uber\",              \"amount\": 85.00,  \"date\": \"2026-06-15\", \"vendor\": \"Uber\",                       \"days\": 3 }\n  ],\n  \"receipts\": [\n    { \"receipt_id\": \"RCP-001-FLT\",    \"category\": \"flight\",    \"date\": \"2026-06-15\", \"amount\": 720.00, \"vendor\": \"United Airlines\",           \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-001-HTL-1\",  \"category\": \"hotel\",     \"date\": \"2026-06-15\", \"amount\": 155.00, \"vendor\": \"Marriott Seattle Downtown\", \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-001-HTL-2\",  \"category\": \"hotel\",     \"date\": \"2026-06-16\", \"amount\": 155.00, \"vendor\": \"Marriott Seattle Downtown\", \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-001-HTL-3\",  \"category\": \"hotel\",     \"date\": \"2026-06-17\", \"amount\": 155.00, \"vendor\": \"Marriott Seattle Downtown\", \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-001-MEAL-1\", \"category\": \"meals\",     \"date\": \"2026-06-15\", \"amount\": 62.00,  \"vendor\": \"Various restaurants\",        \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-001-MEAL-2\", \"category\": \"meals\",     \"date\": \"2026-06-16\", \"amount\": 58.00,  \"vendor\": \"Various restaurants\",        \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-001-MEAL-3\", \"category\": \"meals\",     \"date\": \"2026-06-17\", \"amount\": 55.00,  \"vendor\": \"Various restaurants\",        \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-001-TRN\",    \"category\": \"transport\", \"date\": \"2026-06-15\", \"amount\": 85.00,  \"vendor\": \"Uber\",                      \"attachment_status\": \"attached\" }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/claims/evaluate",
+              "host": ["{{base_url}}"],
+              "path": ["claims", "evaluate"]
+            },
+            "description": "Senior employee, Tier 2 city, all expenses within policy limits, complete receipts.\nExpected decision: APPROVE\nApproved amount: ~$1,290"
+          },
+          "response": []
+        },
+        {
+          "name": "CLM-002 — PARTIALLY_APPROVE (hotel + meals over Tier 1 limit)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"claim_id\": \"CLM-002\",\n  \"employee_id\": \"E002\",\n  \"employee_name\": \"Bob Martinez\",\n  \"employee_level\": \"junior\",\n  \"trip_start\": \"2026-06-20\",\n  \"trip_end\": \"2026-06-21\",\n  \"destination\": \"London, UK\",\n  \"destination_tier\": \"tier1\",\n  \"total_claimed\": 2290.00,\n  \"purpose\": \"Partnership negotiation meetings with EU clients\",\n  \"notes\": \"Hotel booked through personal Amex due to portal outage — approved by manager\",\n  \"items\": [\n    { \"category\": \"flight\",    \"description\": \"Round-trip economy JFK-LHR (within policy limit)\",              \"amount\": 1180.00, \"date\": \"2026-06-20\", \"vendor\": \"Delta Airlines\",                 \"days\": 1 },\n    { \"category\": \"hotel\",    \"description\": \"Hilton London Metropole, night 1 at $380 — exceeds $300 limit\", \"amount\": 380.00,  \"date\": \"2026-06-20\", \"vendor\": \"Hilton London Metropole\",      \"days\": 1 },\n    { \"category\": \"hotel\",    \"description\": \"Hilton London Metropole, night 2 at $380 — exceeds $300 limit\", \"amount\": 380.00,  \"date\": \"2026-06-21\", \"vendor\": \"Hilton London Metropole\",      \"days\": 1 },\n    { \"category\": \"meals\",    \"description\": \"Day 1 meals at $135 — exceeds $100 Tier 1 limit\",               \"amount\": 135.00,  \"date\": \"2026-06-20\", \"vendor\": \"Various London restaurants\",   \"days\": 1 },\n    { \"category\": \"meals\",    \"description\": \"Day 2 meals at $120 — exceeds $100 Tier 1 limit\",               \"amount\": 120.00,  \"date\": \"2026-06-21\", \"vendor\": \"Various London restaurants\",   \"days\": 1 },\n    { \"category\": \"transport\",\"description\": \"Heathrow Express + city Uber (within $80 daily limit)\",         \"amount\": 95.00,   \"date\": \"2026-06-20\", \"vendor\": \"Heathrow Express + Uber\",       \"days\": 2 }\n  ],\n  \"receipts\": [\n    { \"receipt_id\": \"RCP-002-FLT\",    \"category\": \"flight\",    \"date\": \"2026-06-20\", \"amount\": 1180.00, \"vendor\": \"Delta Airlines\",               \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-002-HTL-1\",  \"category\": \"hotel\",     \"date\": \"2026-06-20\", \"amount\": 380.00,  \"vendor\": \"Hilton London Metropole\",      \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-002-HTL-2\",  \"category\": \"hotel\",     \"date\": \"2026-06-21\", \"amount\": 380.00,  \"vendor\": \"Hilton London Metropole\",      \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-002-MEAL-1\", \"category\": \"meals\",     \"date\": \"2026-06-20\", \"amount\": 135.00,  \"vendor\": \"Various London restaurants\",   \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-002-MEAL-2\", \"category\": \"meals\",     \"date\": \"2026-06-21\", \"amount\": 120.00,  \"vendor\": \"Various London restaurants\",   \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-002-TRN\",    \"category\": \"transport\", \"date\": \"2026-06-20\", \"amount\": 95.00,   \"vendor\": \"Heathrow Express + Uber\",       \"attachment_status\": \"attached\" }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/claims/evaluate",
+              "host": ["{{base_url}}"],
+              "path": ["claims", "evaluate"]
+            },
+            "description": "Junior employee, Tier 1 city (London). Hotel at $380 exceeds $300 limit; meals exceed $100/day limit.\nExpected decision: PARTIALLY_APPROVE\nDeductions applied for hotel overage ($80×2) and meal overage ($35+$20)."
+          },
+          "response": []
+        },
+        {
+          "name": "CLM-003 — REJECT (personal vacation, no receipts)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"claim_id\": \"CLM-003\",\n  \"employee_id\": \"E003\",\n  \"employee_name\": \"Carol Williams\",\n  \"employee_level\": \"junior\",\n  \"trip_start\": \"2026-06-28\",\n  \"trip_end\": \"2026-06-30\",\n  \"destination\": \"Las Vegas, NV\",\n  \"destination_tier\": \"tier3\",\n  \"total_claimed\": 890.00,\n  \"purpose\": \"personal vacation\",\n  \"notes\": \"Attending a friend's wedding. Hoping to get partial reimbursement for the hotel.\",\n  \"items\": [\n    { \"category\": \"flight\", \"description\": \"Round-trip economy ORD-LAS\", \"amount\": 420.00, \"date\": \"2026-06-28\", \"vendor\": \"Southwest Airlines\", \"days\": 1 },\n    { \"category\": \"hotel\", \"description\": \"The Venetian Las Vegas, 2 nights\", \"amount\": 380.00, \"date\": \"2026-06-28\", \"vendor\": \"The Venetian\", \"days\": 2 },\n    { \"category\": \"meals\", \"description\": \"Weekend dining\", \"amount\": 90.00, \"date\": \"2026-06-28\", \"vendor\": \"Various\", \"days\": 2 }\n  ],\n  \"receipts\": []\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/claims/evaluate",
+              "host": ["{{base_url}}"],
+              "path": ["claims", "evaluate"]
+            },
+            "description": "Personal vacation explicitly stated in purpose field. No receipts attached.\nExpected decision: REJECT\nReason: Non-business purpose; personal travel is not reimbursable."
+          },
+          "response": []
+        },
+        {
+          "name": "CLM-004 — MANUAL_REVIEW (high amount, missing receipt, business class)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"claim_id\": \"CLM-004\",\n  \"employee_id\": \"E004\",\n  \"employee_name\": \"David Lee\",\n  \"employee_level\": \"manager\",\n  \"trip_start\": \"2026-07-10\",\n  \"trip_end\": \"2026-07-13\",\n  \"destination\": \"Singapore\",\n  \"destination_tier\": \"tier1\",\n  \"total_claimed\": 6790.00,\n  \"purpose\": \"APAC regional leadership summit and client acquisition meetings\",\n  \"notes\": \"Business class flight booked with VP verbal approval — written approval email to follow. Hotel night 3 receipt damaged and unreadable.\",\n  \"items\": [\n    { \"category\": \"flight\",    \"description\": \"Business class JFK-SIN — exceeds $1500 economy limit, claims VP verbal approval\", \"amount\": 2850.00, \"date\": \"2026-07-10\", \"vendor\": \"British Airways\",                   \"days\": 1 },\n    { \"category\": \"hotel\",    \"description\": \"Marina Bay Sands, night 1 at $420 — exceeds $300 limit\",                           \"amount\": 420.00,  \"date\": \"2026-07-11\", \"vendor\": \"Marina Bay Sands\",                    \"days\": 1 },\n    { \"category\": \"hotel\",    \"description\": \"Marina Bay Sands, night 2 at $420 — exceeds $300 limit\",                           \"amount\": 420.00,  \"date\": \"2026-07-12\", \"vendor\": \"Marina Bay Sands\",                    \"days\": 1 },\n    { \"category\": \"hotel\",    \"description\": \"Marina Bay Sands, night 3 — RECEIPT MISSING\",                                      \"amount\": 420.00,  \"date\": \"2026-07-13\", \"vendor\": \"Marina Bay Sands\",                    \"days\": 1 },\n    { \"category\": \"meals\",    \"description\": \"Day 1 meals at $145\",                                                               \"amount\": 145.00,  \"date\": \"2026-07-11\", \"vendor\": \"Various Singapore restaurants\",      \"days\": 1 },\n    { \"category\": \"meals\",    \"description\": \"Day 2 meals at $138\",                                                               \"amount\": 138.00,  \"date\": \"2026-07-12\", \"vendor\": \"Various Singapore restaurants\",      \"days\": 1 },\n    { \"category\": \"meals\",    \"description\": \"Day 3 meals at $142\",                                                               \"amount\": 142.00,  \"date\": \"2026-07-13\", \"vendor\": \"Various Singapore restaurants\",      \"days\": 1 },\n    { \"category\": \"transport\",\"description\": \"3-day Grab + MRT ground transport\",                                                \"amount\": 280.00,  \"date\": \"2026-07-11\", \"vendor\": \"Grab + MRT Singapore\",               \"days\": 3 },\n    { \"category\": \"other\",    \"description\": \"Singapore arrival visa fee\",                                                        \"amount\": 30.00,   \"date\": \"2026-07-10\", \"vendor\": \"Singapore Immigration Authority\",   \"days\": 1 },\n    { \"category\": \"other\",    \"description\": \"Conference registration fee — business summit\",                                     \"amount\": 1945.00, \"date\": \"2026-07-10\", \"vendor\": \"APAC Business Summit\",               \"days\": 1 }\n  ],\n  \"receipts\": [\n    { \"receipt_id\": \"RCP-004-FLT\",    \"category\": \"flight\",    \"date\": \"2026-07-10\", \"amount\": 2850.00, \"vendor\": \"British Airways\",                   \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-004-HTL-1\",  \"category\": \"hotel\",     \"date\": \"2026-07-11\", \"amount\": 420.00,  \"vendor\": \"Marina Bay Sands\",                  \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-004-HTL-2\",  \"category\": \"hotel\",     \"date\": \"2026-07-12\", \"amount\": 420.00,  \"vendor\": \"Marina Bay Sands\",                  \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-004-HTL-3\",  \"category\": \"hotel\",     \"date\": \"2026-07-13\", \"amount\": 420.00,  \"vendor\": \"Marina Bay Sands\",                  \"attachment_status\": \"missing\" },\n    { \"receipt_id\": \"RCP-004-MEAL-1\", \"category\": \"meals\",     \"date\": \"2026-07-11\", \"amount\": 145.00,  \"vendor\": \"Various Singapore restaurants\",    \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-004-MEAL-2\", \"category\": \"meals\",     \"date\": \"2026-07-12\", \"amount\": 138.00,  \"vendor\": \"Various Singapore restaurants\",    \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-004-MEAL-3\", \"category\": \"meals\",     \"date\": \"2026-07-13\", \"amount\": 142.00,  \"vendor\": \"Various Singapore restaurants\",    \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-004-TRN\",    \"category\": \"transport\", \"date\": \"2026-07-11\", \"amount\": 280.00,  \"vendor\": \"Grab + MRT Singapore\",             \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-004-VISA\",   \"category\": \"other\",     \"date\": \"2026-07-10\", \"amount\": 30.00,   \"vendor\": \"Singapore Immigration Authority\", \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-004-CONF\",   \"category\": \"other\",     \"date\": \"2026-07-10\", \"amount\": 1945.00, \"vendor\": \"APAC Business Summit\",             \"attachment_status\": \"attached\" }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/claims/evaluate",
+              "host": ["{{base_url}}"],
+              "path": ["claims", "evaluate"]
+            },
+            "description": "Manager level, $6,790 total — exceeds director approval threshold. Business class flight without written approval. One hotel receipt is missing.\nExpected decision: MANUAL_REVIEW\nRequires senior approval, missing document flag on hotel night 3."
+          },
+          "response": []
+        },
+        {
+          "name": "CLM-005 — REJECT (duplicate submission — same employee + dates as CLM-001)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"claim_id\": \"CLM-005\",\n  \"employee_id\": \"E001\",\n  \"employee_name\": \"Alice Johnson\",\n  \"employee_level\": \"senior\",\n  \"trip_start\": \"2026-06-15\",\n  \"trip_end\": \"2026-06-17\",\n  \"destination\": \"Seattle, WA\",\n  \"destination_tier\": \"tier2\",\n  \"total_claimed\": 1290.00,\n  \"purpose\": \"Quarterly engineering offsite and client meetings\",\n  \"notes\": \"Re-submitting claim CLM-001 — system showed an error during first submission.\",\n  \"items\": [\n    { \"category\": \"flight\",    \"description\": \"Round-trip economy ORD-SEA-ORD\",        \"amount\": 720.00, \"date\": \"2026-06-15\", \"vendor\": \"United Airlines\",           \"days\": 1 },\n    { \"category\": \"hotel\",    \"description\": \"Marriott Seattle Downtown, 3 nights\",   \"amount\": 465.00, \"date\": \"2026-06-15\", \"vendor\": \"Marriott Seattle Downtown\", \"days\": 3 },\n    { \"category\": \"meals\",    \"description\": \"3-day meal expenses\",                    \"amount\": 175.00, \"date\": \"2026-06-15\", \"vendor\": \"Various restaurants\",        \"days\": 3 },\n    { \"category\": \"transport\",\"description\": \"Airport transfers + local Uber\",          \"amount\": 85.00,  \"date\": \"2026-06-15\", \"vendor\": \"Uber\",                      \"days\": 3 }\n  ],\n  \"receipts\": [\n    { \"receipt_id\": \"RCP-005-FLT\",  \"category\": \"flight\",    \"date\": \"2026-06-15\", \"amount\": 720.00, \"vendor\": \"United Airlines\",           \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-005-HTL\",  \"category\": \"hotel\",     \"date\": \"2026-06-15\", \"amount\": 465.00, \"vendor\": \"Marriott Seattle Downtown\", \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-005-MEAL\", \"category\": \"meals\",     \"date\": \"2026-06-15\", \"amount\": 175.00, \"vendor\": \"Various restaurants\",        \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-005-TRN\",  \"category\": \"transport\", \"date\": \"2026-06-15\", \"amount\": 85.00,  \"vendor\": \"Uber\",                      \"attachment_status\": \"attached\" }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/claims/evaluate",
+              "host": ["{{base_url}}"],
+              "path": ["claims", "evaluate"]
+            },
+            "description": "Same employee E001, same trip dates (2026-06-15 to 2026-06-17) as CLM-001.\nExpected decision: REJECT (duplicate detected)\nNote: Run CLM-001 first so the duplicate detector finds an existing matching claim in the store."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Evaluate Claim — Edge Cases",
+      "item": [
+        {
+          "name": "Minimal valid claim (no receipts, no notes, flights only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"claim_id\": \"CLM-MIN-001\",\n  \"employee_id\": \"E010\",\n  \"employee_name\": \"Test User\",\n  \"employee_level\": \"junior\",\n  \"trip_start\": \"2026-07-01\",\n  \"trip_end\": \"2026-07-01\",\n  \"destination\": \"Chicago, IL\",\n  \"destination_tier\": \"tier2\",\n  \"total_claimed\": 350.00,\n  \"purpose\": \"Client on-site meeting\",\n  \"items\": [\n    { \"category\": \"flight\", \"description\": \"Round-trip economy ORD-MDW\", \"amount\": 350.00, \"date\": \"2026-07-01\", \"vendor\": \"American Airlines\", \"days\": 1 }\n  ],\n  \"receipts\": []\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/claims/evaluate",
+              "host": ["{{base_url}}"],
+              "path": ["claims", "evaluate"]
+            },
+            "description": "Minimal valid payload — only required fields, single item, no receipts, no notes.\nTests that optional fields can be omitted without breaking the agent.\nExpected: APPROVE or PARTIALLY_APPROVE (receipt completeness may flag missing attachment)."
+          },
+          "response": []
+        },
+        {
+          "name": "High-value claim just under director threshold",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"claim_id\": \"CLM-THRESH-001\",\n  \"employee_id\": \"E020\",\n  \"employee_name\": \"Eve Threshold\",\n  \"employee_level\": \"manager\",\n  \"trip_start\": \"2026-07-05\",\n  \"trip_end\": \"2026-07-07\",\n  \"destination\": \"New York, NY\",\n  \"destination_tier\": \"tier1\",\n  \"total_claimed\": 2499.00,\n  \"purpose\": \"Board presentation and investor meetings\",\n  \"notes\": \"Amount kept just under $2500 manager self-approval threshold\",\n  \"items\": [\n    { \"category\": \"flight\",    \"description\": \"Round-trip economy SFO-JFK\", \"amount\": 1100.00, \"date\": \"2026-07-05\", \"vendor\": \"JetBlue\",             \"days\": 1 },\n    { \"category\": \"hotel\",    \"description\": \"Marriott Times Square, 2 nights at $290\", \"amount\": 580.00, \"date\": \"2026-07-05\", \"vendor\": \"Marriott Times Square\", \"days\": 2 },\n    { \"category\": \"meals\",    \"description\": \"Day 1 meals\",                \"amount\": 95.00,   \"date\": \"2026-07-05\", \"vendor\": \"Various NYC restaurants\", \"days\": 1 },\n    { \"category\": \"meals\",    \"description\": \"Day 2 meals\",                \"amount\": 99.00,   \"date\": \"2026-07-06\", \"vendor\": \"Various NYC restaurants\", \"days\": 1 },\n    { \"category\": \"transport\",\"description\": \"Taxi + subway\",              \"amount\": 625.00,  \"date\": \"2026-07-05\", \"vendor\": \"NYC Transport\",          \"days\": 2 }\n  ],\n  \"receipts\": [\n    { \"receipt_id\": \"RCP-THR-FLT\",    \"category\": \"flight\",    \"date\": \"2026-07-05\", \"amount\": 1100.00, \"vendor\": \"JetBlue\",                \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-THR-HTL-1\",  \"category\": \"hotel\",     \"date\": \"2026-07-05\", \"amount\": 290.00,  \"vendor\": \"Marriott Times Square\",  \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-THR-HTL-2\",  \"category\": \"hotel\",     \"date\": \"2026-07-06\", \"amount\": 290.00,  \"vendor\": \"Marriott Times Square\",  \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-THR-MEAL-1\", \"category\": \"meals\",     \"date\": \"2026-07-05\", \"amount\": 95.00,   \"vendor\": \"Various NYC restaurants\", \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-THR-MEAL-2\", \"category\": \"meals\",     \"date\": \"2026-07-06\", \"amount\": 99.00,   \"vendor\": \"Various NYC restaurants\", \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-THR-TRN\",    \"category\": \"transport\", \"date\": \"2026-07-05\", \"amount\": 625.00,  \"vendor\": \"NYC Transport\",           \"attachment_status\": \"attached\" }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/claims/evaluate",
+              "host": ["{{base_url}}"],
+              "path": ["claims", "evaluate"]
+            },
+            "description": "Manager-level claim at $2,499 — just below the $2,500 director approval threshold.\nTests boundary condition on approval_threshold_check tool.\nExpected: APPROVE or PARTIALLY_APPROVE (self-approval allowed for manager under $2,500)."
+          },
+          "response": []
+        },
+        {
+          "name": "All receipts marked as missing (incomplete documentation)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"claim_id\": \"CLM-NORCP-001\",\n  \"employee_id\": \"E030\",\n  \"employee_name\": \"Frank Norec\",\n  \"employee_level\": \"junior\",\n  \"trip_start\": \"2026-07-08\",\n  \"trip_end\": \"2026-07-09\",\n  \"destination\": \"Austin, TX\",\n  \"destination_tier\": \"tier2\",\n  \"total_claimed\": 950.00,\n  \"purpose\": \"Tech conference attendance\",\n  \"notes\": \"Lost receipts during travel — requesting reimbursement based on booking confirmations\",\n  \"items\": [\n    { \"category\": \"flight\", \"description\": \"Round-trip economy DAL-AUS\", \"amount\": 450.00, \"date\": \"2026-07-08\", \"vendor\": \"Southwest Airlines\", \"days\": 1 },\n    { \"category\": \"hotel\",  \"description\": \"Hyatt Austin, 1 night\",      \"amount\": 280.00, \"date\": \"2026-07-08\", \"vendor\": \"Hyatt Austin\",        \"days\": 1 },\n    { \"category\": \"meals\",  \"description\": \"Day 1 meals\",                \"amount\": 120.00, \"date\": \"2026-07-08\", \"vendor\": \"Various\",             \"days\": 1 },\n    { \"category\": \"other\",  \"description\": \"Conference registration\",    \"amount\": 100.00, \"date\": \"2026-07-08\", \"vendor\": \"TechConf Austin\",    \"days\": 1 }\n  ],\n  \"receipts\": [\n    { \"receipt_id\": \"RCP-NR-FLT\",  \"category\": \"flight\",  \"date\": \"2026-07-08\", \"amount\": 450.00, \"vendor\": \"Southwest Airlines\", \"attachment_status\": \"missing\" },\n    { \"receipt_id\": \"RCP-NR-HTL\",  \"category\": \"hotel\",   \"date\": \"2026-07-08\", \"amount\": 280.00, \"vendor\": \"Hyatt Austin\",        \"attachment_status\": \"missing\" },\n    { \"receipt_id\": \"RCP-NR-MEAL\", \"category\": \"meals\",   \"date\": \"2026-07-08\", \"amount\": 120.00, \"vendor\": \"Various\",             \"attachment_status\": \"missing\" },\n    { \"receipt_id\": \"RCP-NR-CONF\", \"category\": \"other\",   \"date\": \"2026-07-08\", \"amount\": 100.00, \"vendor\": \"TechConf Austin\",    \"attachment_status\": \"missing\" }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/claims/evaluate",
+              "host": ["{{base_url}}"],
+              "path": ["claims", "evaluate"]
+            },
+            "description": "All receipts have attachment_status: missing. Meals also slightly over Tier 2 limit.\nExpected: MANUAL_REVIEW or REJECT\nTests receipt_completeness_check tool flagging all items as missing documentation."
+          },
+          "response": []
+        },
+        {
+          "name": "Mixed-category claim with 'other' and visa expenses",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"claim_id\": \"CLM-MISC-001\",\n  \"employee_id\": \"E040\",\n  \"employee_name\": \"Grace Misc\",\n  \"employee_level\": \"senior\",\n  \"trip_start\": \"2026-07-15\",\n  \"trip_end\": \"2026-07-18\",\n  \"destination\": \"Tokyo, Japan\",\n  \"destination_tier\": \"tier1\",\n  \"total_claimed\": 4100.00,\n  \"purpose\": \"APAC sales kick-off and partner onboarding\",\n  \"notes\": \"Visa and travel insurance included per HR directive for international travel\",\n  \"items\": [\n    { \"category\": \"flight\",    \"description\": \"Round-trip economy LAX-NRT\",                   \"amount\": 1450.00, \"date\": \"2026-07-15\", \"vendor\": \"ANA Airlines\",      \"days\": 1 },\n    { \"category\": \"hotel\",    \"description\": \"Shinjuku Granbell Hotel, 3 nights at $280\",    \"amount\": 280.00,  \"date\": \"2026-07-15\", \"vendor\": \"Shinjuku Granbell\", \"days\": 1 },\n    { \"category\": \"hotel\",    \"description\": \"Shinjuku Granbell Hotel, night 2\",             \"amount\": 280.00,  \"date\": \"2026-07-16\", \"vendor\": \"Shinjuku Granbell\", \"days\": 1 },\n    { \"category\": \"hotel\",    \"description\": \"Shinjuku Granbell Hotel, night 3\",             \"amount\": 280.00,  \"date\": \"2026-07-17\", \"vendor\": \"Shinjuku Granbell\", \"days\": 1 },\n    { \"category\": \"meals\",    \"description\": \"Day 1 meals (within $100 Tier 1 limit)\",        \"amount\": 95.00,   \"date\": \"2026-07-15\", \"vendor\": \"Various Tokyo\",    \"days\": 1 },\n    { \"category\": \"meals\",    \"description\": \"Day 2 meals (within limit)\",                    \"amount\": 98.00,   \"date\": \"2026-07-16\", \"vendor\": \"Various Tokyo\",    \"days\": 1 },\n    { \"category\": \"meals\",    \"description\": \"Day 3 meals (within limit)\",                    \"amount\": 92.00,   \"date\": \"2026-07-17\", \"vendor\": \"Various Tokyo\",    \"days\": 1 },\n    { \"category\": \"transport\",\"description\": \"Narita Express + IC Card transit\",              \"amount\": 220.00,  \"date\": \"2026-07-15\", \"vendor\": \"JR East\",          \"days\": 3 },\n    { \"category\": \"other\",    \"description\": \"Japan tourist visa fee\",                        \"amount\": 55.00,   \"date\": \"2026-07-10\", \"vendor\": \"Japan Consulate\", \"days\": 1 },\n    { \"category\": \"other\",    \"description\": \"International travel insurance (company policy)\", \"amount\": 250.00,  \"date\": \"2026-07-10\", \"vendor\": \"AIG Travel\",      \"days\": 1 }\n  ],\n  \"receipts\": [\n    { \"receipt_id\": \"RCP-MISC-FLT\",    \"category\": \"flight\",    \"date\": \"2026-07-15\", \"amount\": 1450.00, \"vendor\": \"ANA Airlines\",      \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-MISC-HTL-1\",  \"category\": \"hotel\",     \"date\": \"2026-07-15\", \"amount\": 280.00,  \"vendor\": \"Shinjuku Granbell\", \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-MISC-HTL-2\",  \"category\": \"hotel\",     \"date\": \"2026-07-16\", \"amount\": 280.00,  \"vendor\": \"Shinjuku Granbell\", \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-MISC-HTL-3\",  \"category\": \"hotel\",     \"date\": \"2026-07-17\", \"amount\": 280.00,  \"vendor\": \"Shinjuku Granbell\", \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-MISC-MEAL-1\", \"category\": \"meals\",     \"date\": \"2026-07-15\", \"amount\": 95.00,   \"vendor\": \"Various Tokyo\",    \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-MISC-MEAL-2\", \"category\": \"meals\",     \"date\": \"2026-07-16\", \"amount\": 98.00,   \"vendor\": \"Various Tokyo\",    \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-MISC-MEAL-3\", \"category\": \"meals\",     \"date\": \"2026-07-17\", \"amount\": 92.00,   \"vendor\": \"Various Tokyo\",    \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-MISC-TRN\",    \"category\": \"transport\", \"date\": \"2026-07-15\", \"amount\": 220.00,  \"vendor\": \"JR East\",          \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-MISC-VISA\",   \"category\": \"other\",     \"date\": \"2026-07-10\", \"amount\": 55.00,   \"vendor\": \"Japan Consulate\",  \"attachment_status\": \"attached\" },\n    { \"receipt_id\": \"RCP-MISC-INS\",    \"category\": \"other\",     \"date\": \"2026-07-10\", \"amount\": 250.00,  \"vendor\": \"AIG Travel\",       \"attachment_status\": \"attached\" }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/claims/evaluate",
+              "host": ["{{base_url}}"],
+              "path": ["claims", "evaluate"]
+            },
+            "description": "International trip with visa, travel insurance, and transit expenses. All expenses documented.\nTests handling of 'other' category items and whether policy covers visa/insurance.\nExpected: APPROVE or PARTIALLY_APPROVE (depends on policy treatment of 'other' items)."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Evaluate Claim — Validation Errors (4xx)",
+      "item": [
+        {
+          "name": "422 — Missing required field (employee_id)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"claim_id\": \"CLM-ERR-001\",\n  \"employee_name\": \"Missing ID User\",\n  \"employee_level\": \"junior\",\n  \"trip_start\": \"2026-07-01\",\n  \"trip_end\": \"2026-07-02\",\n  \"destination\": \"Boston, MA\",\n  \"destination_tier\": \"tier2\",\n  \"total_claimed\": 500.00,\n  \"purpose\": \"Client meeting\",\n  \"items\": [\n    { \"category\": \"flight\", \"description\": \"BOS flight\", \"amount\": 500.00, \"date\": \"2026-07-01\", \"vendor\": \"JetBlue\", \"days\": 1 }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/claims/evaluate",
+              "host": ["{{base_url}}"],
+              "path": ["claims", "evaluate"]
+            },
+            "description": "employee_id field is omitted entirely.\nExpected: HTTP 422 Unprocessable Entity with Pydantic validation error detail."
+          },
+          "response": []
+        },
+        {
+          "name": "422 — Invalid employee_level value",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"claim_id\": \"CLM-ERR-002\",\n  \"employee_id\": \"E099\",\n  \"employee_name\": \"Bad Level User\",\n  \"employee_level\": \"vice_president\",\n  \"trip_start\": \"2026-07-01\",\n  \"trip_end\": \"2026-07-02\",\n  \"destination\": \"Miami, FL\",\n  \"destination_tier\": \"tier2\",\n  \"total_claimed\": 600.00,\n  \"purpose\": \"Sales meeting\",\n  \"items\": [\n    { \"category\": \"flight\", \"description\": \"MIA flight\", \"amount\": 600.00, \"date\": \"2026-07-01\", \"vendor\": \"American\", \"days\": 1 }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/claims/evaluate",
+              "host": ["{{base_url}}"],
+              "path": ["claims", "evaluate"]
+            },
+            "description": "employee_level set to 'vice_president' — not in the allowed enum (junior, senior, manager, director).\nExpected: HTTP 422 Unprocessable Entity."
+          },
+          "response": []
+        },
+        {
+          "name": "422 — Invalid destination_tier value",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"claim_id\": \"CLM-ERR-003\",\n  \"employee_id\": \"E099\",\n  \"employee_name\": \"Bad Tier User\",\n  \"employee_level\": \"junior\",\n  \"trip_start\": \"2026-07-01\",\n  \"trip_end\": \"2026-07-02\",\n  \"destination\": \"Denver, CO\",\n  \"destination_tier\": \"premium\",\n  \"total_claimed\": 400.00,\n  \"purpose\": \"Internal workshop\",\n  \"items\": [\n    { \"category\": \"flight\", \"description\": \"DEN flight\", \"amount\": 400.00, \"date\": \"2026-07-01\", \"vendor\": \"Frontier\", \"days\": 1 }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/claims/evaluate",
+              "host": ["{{base_url}}"],
+              "path": ["claims", "evaluate"]
+            },
+            "description": "destination_tier set to 'premium' — not in the allowed enum (tier1, tier2, tier3).\nExpected: HTTP 422 Unprocessable Entity."
+          },
+          "response": []
+        },
+        {
+          "name": "422 — Completely empty body",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": {
+              "raw": "{{base_url}}/claims/evaluate",
+              "host": ["{{base_url}}"],
+              "path": ["claims", "evaluate"]
+            },
+            "description": "Empty JSON object — all required fields missing.\nExpected: HTTP 422 Unprocessable Entity listing all missing required fields."
+          },
+          "response": []
+        },
+        {
+          "name": "422 — Negative total_claimed amount",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"claim_id\": \"CLM-ERR-004\",\n  \"employee_id\": \"E099\",\n  \"employee_name\": \"Negative Amount User\",\n  \"employee_level\": \"junior\",\n  \"trip_start\": \"2026-07-01\",\n  \"trip_end\": \"2026-07-02\",\n  \"destination\": \"Dallas, TX\",\n  \"destination_tier\": \"tier2\",\n  \"total_claimed\": -500.00,\n  \"purpose\": \"Client meeting\",\n  \"items\": [\n    { \"category\": \"flight\", \"description\": \"DAL flight\", \"amount\": -500.00, \"date\": \"2026-07-01\", \"vendor\": \"AA\", \"days\": 1 }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/claims/evaluate",
+              "host": ["{{base_url}}"],
+              "path": ["claims", "evaluate"]
+            },
+            "description": "total_claimed and item amount are negative values.\nExpected: HTTP 422 if the model enforces non-negative amounts, otherwise agent handles gracefully."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Claims Store",
+      "item": [
+        {
+          "name": "List All Claims",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/claims",
+              "host": ["{{base_url}}"],
+              "path": ["claims"]
+            },
+            "description": "Returns all processed claims from the in-memory store.\nExpected: {\"claims\": [...], \"count\": N}"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Claim by ID — CLM-001 (existing)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/claims/CLM-001?employee_id=E001",
+              "host": ["{{base_url}}"],
+              "path": ["claims", "CLM-001"],
+              "query": [
+                { "key": "employee_id", "value": "E001" }
+              ]
+            },
+            "description": "Retrieve a specific claim. Requires employee_id for access control.\nNote: Run CLM-001 evaluate first so it exists in the store.\nExpected: 200 with claim record."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Claim by ID — CLM-002 (existing)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/claims/CLM-002?employee_id=E002",
+              "host": ["{{base_url}}"],
+              "path": ["claims", "CLM-002"],
+              "query": [
+                { "key": "employee_id", "value": "E002" }
+              ]
+            },
+            "description": "Retrieve CLM-002 partial approval record.\nNote: Run CLM-002 evaluate first.\nExpected: 200 with claim record."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Claim by ID — 404 (non-existent)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/claims/CLM-NONEXISTENT?employee_id=E999",
+              "host": ["{{base_url}}"],
+              "path": ["claims", "CLM-NONEXISTENT"],
+              "query": [
+                { "key": "employee_id", "value": "E999" }
+              ]
+            },
+            "description": "Request a claim ID that does not exist in the store.\nExpected: HTTP 404 Not Found."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Claim by ID — wrong employee_id (wrong owner)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/claims/CLM-001?employee_id=E999",
+              "host": ["{{base_url}}"],
+              "path": ["claims", "CLM-001"],
+              "query": [
+                { "key": "employee_id", "value": "E999" }
+              ]
+            },
+            "description": "CLM-001 exists but employee_id E999 is not the owner.\nExpected: HTTP 404 (claim not found for this employee)."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Policy",
+      "item": [
+        {
+          "name": "Get Travel Policy Document",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/policy",
+              "host": ["{{base_url}}"],
+              "path": ["policy"]
+            },
+            "description": "Returns the full corporate travel policy Markdown document.\nExpected: {\"policy\": \"<full policy text>\"}  — len > 100 chars."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "version": "2026-01",
+  "currency": "USD",
+  "tiers": {
+    "tier1": {
+      "description": "Major global cities",
+      "example_cities": ["New York", "San Francisco", "London", "Singapore", "Tokyo", "Hong Kong", "Zurich", "Paris"],
+      "daily_limits": {
+        "flight": 1500,
+        "hotel": 300,
+        "meals": 100,
+        "transport": 80,
+        "other": 50
+      }
+    },
+    "tier2": {
+      "description": "Regional business cities",
+      "example_cities": ["Chicago", "Austin", "Seattle", "Boston", "Amsterdam", "Sydney", "Toronto", "Dubai"],
+      "daily_limits": {
+        "flight": 800,
+        "hotel": 180,
+        "meals": 75,
+        "transport": 50,
+        "other": 30
+      }
+    },
+    "tier3": {
+      "description": "Domestic and smaller cities",
+      "example_cities": ["All other cities not listed in Tier 1 or Tier 2"],
+      "daily_limits": {
+        "flight": 500,
+        "hotel": 120,
+        "meals": 50,
+        "transport": 30,
+        "other": 20
+      }
+    }
+  },
+  "notes": {
+    "flight": "Per-trip (one-way) limit, not per-day",
+    "hotel": "Per-night limit",
+    "meals": "Per-day all-inclusive limit (breakfast + lunch + dinner)",
+    "transport": "Per-day ground transport limit",
+    "other": "Per-day incidentals limit"
+  }
+}

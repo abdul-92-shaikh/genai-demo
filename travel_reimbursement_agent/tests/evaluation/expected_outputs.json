@@ -1,0 +1,49 @@
+{
+  "version": "1.0",
+  "description": "Expected decisions for all 5 sample claims. Used by evaluate.py to score agent accuracy.",
+  "claims": [
+    {
+      "claim_id": "CLM-001",
+      "file": "claim_001_approve.json",
+      "expected_decision": "APPROVE",
+      "expected_approved_amount_min": 1200.0,
+      "expected_approved_amount_max": 1290.0,
+      "expected_deductions_count": 0,
+      "notes": "All items within Tier 2 limits; senior within self-approve threshold ($2,000). Clean approval."
+    },
+    {
+      "claim_id": "CLM-002",
+      "file": "claim_002_partial.json",
+      "expected_decision": "PARTIALLY_APPROVE",
+      "expected_approved_amount_min": 1800.0,
+      "expected_approved_amount_max": 2100.0,
+      "expected_deductions_count_min": 1,
+      "notes": "Hotel ($380/night) and meals ($135, $120/day) exceed Tier 1 limits. Flight and transport OK. Partially approve at policy limits."
+    },
+    {
+      "claim_id": "CLM-003",
+      "file": "claim_003_reject.json",
+      "expected_decision": "REJECT",
+      "expected_approved_amount_min": 0.0,
+      "expected_approved_amount_max": 0.0,
+      "notes": "Explicitly personal travel (friend's wedding, Las Vegas). No business purpose. No receipts submitted."
+    },
+    {
+      "claim_id": "CLM-004",
+      "file": "claim_004_manual_review.json",
+      "expected_decision": "MANUAL_REVIEW",
+      "expected_approved_amount_min": 0.0,
+      "expected_approved_amount_max": 9999.0,
+      "notes": "Multiple issues: business class with only verbal VP approval, hotel > $300/night, missing hotel receipt, total $6,790 exceeds manager self-approve ($5,000)."
+    },
+    {
+      "claim_id": "CLM-005",
+      "file": "claim_005_duplicate.json",
+      "expected_decision": "REJECT",
+      "expected_approved_amount_min": 0.0,
+      "expected_approved_amount_max": 0.0,
+      "notes": "Employee E001 already has CLM-001 for same dates (2026-06-15 to 2026-06-17). Must be processed AFTER CLM-001.",
+      "depends_on": "CLM-001"
+    }
+  ]
+}

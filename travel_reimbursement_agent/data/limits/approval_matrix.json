@@ -1,0 +1,36 @@
+{
+  "version": "2026-01",
+  "description": "Approval thresholds by employee level. All amounts in USD.",
+  "thresholds": {
+    "junior": {
+      "self_approve_limit": 500,
+      "manager_required_above": 500,
+      "director_required_above": 2000,
+      "vp_required_above": 5000
+    },
+    "senior": {
+      "self_approve_limit": 2000,
+      "manager_required_above": 2000,
+      "director_required_above": 5000,
+      "vp_required_above": 10000
+    },
+    "manager": {
+      "self_approve_limit": 5000,
+      "director_required_above": 5000,
+      "vp_required_above": 15000
+    },
+    "director": {
+      "self_approve_limit": 15000,
+      "vp_required_above": 15000
+    },
+    "vp": {
+      "self_approve_limit": 50000,
+      "board_required_above": 50000
+    }
+  },
+  "notes": {
+    "multiple_exceptions": "Claims with 2 or more policy exceptions always route to Manual Review regardless of amount.",
+    "missing_docs": "Claims with missing receipts for expenses >= $25 require manual review if total > self_approve_limit.",
+    "duplicate_claims": "Duplicate claims are always rejected automatically."
+  }
+}
